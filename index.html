@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha-12 Live Paper Portfolio — Nifty 500</title>
+  <style>:root {
+  --bg: #080c14;
+  --surface: #0f1623;
+  --surface-2: #151e30;
+  --surface-3: #1b263c;
+  --border: #233049;
+  --border-hi: #32466b;
+  --text: #e8eef9;
+  --muted: #8b9bb8;
+  --dim: #5e7090;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --green: #10b981;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --red: #ef4444;
+  --red-soft: rgba(239, 68, 68, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --purple: #a855f7;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 22px 48px;
+}
+
+/* Header & Telemetry Bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #0e1524 0%, #131d31 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-badge {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #10b981);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; color: #fff;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+}
+.brand h1 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
+.brand .sub { font-size: 11.5px; color: var(--muted); }
+
+.regime-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--mono);
+}
+.pill-bull { background: var(--green-soft); color: #34d399; border-color: rgba(16,185,129,0.35); }
+.pill-warn { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+.pill-bear { background: var(--red-soft); color: #f87171; border-color: rgba(239,68,68,0.35); }
+.pill-info { background: var(--accent-soft); color: #60a5fa; border-color: rgba(59,130,246,0.35); }
+
+.actions-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+
+button, select, input {
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.btn {
+  border: 1px solid var(--border-hi);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: var(--surface-3); border-color: #4b6799; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-green { background: #059669; border-color: #10b981; color: #fff; }
+.btn-green:hover { background: #047857; }
+.btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+.btn-danger:hover { background: rgba(239,68,68,0.25); }
+.btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+
+select.select-dark, input.input-dark {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 7px;
+  padding: 6px 10px;
+}
+input.input-num {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 4px 7px;
+  width: 86px;
+  font-family: var(--mono);
+  text-align: right;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 19px; font-weight: 700; font-family: var(--mono); margin-top: 3px; letter-spacing: -0.02em; }
+.kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+
+.pos { color: #34d399; }
+.neg { color: #f87171; }
+.warn { color: #fbbf24; }
+.mono { font-family: var(--mono); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface); }
+.tab-btn.active {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-hi);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Cards & Layouts */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.card-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.card-title { font-size: 14.5px; font-weight: 700; margin: 0; }
+.card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+@media (max-width: 1050px) { .grid-2 { grid-template-columns: 1fr; } }
+.grid-eq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .grid-eq { grid-template-columns: 1fr; } }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 7px 7px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 7px 7px;
+  border-bottom: 1px solid rgba(35, 48, 73, 0.55);
+  vertical-align: middle;
+}
+code {
+  font-family: var(--mono);
+  background: var(--bg);
+  color: #93c5fd;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+}
+tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+th.num { text-align: right; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+.tag-buy { background: var(--green-soft); color: #34d399; }
+.tag-sell { background: var(--red-soft); color: #f87171; }
+.tag-trim { background: var(--amber-soft); color: #fbbf24; }
+.tag-champ { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.35); }
+
+/* Charts */
+.chart-box {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  background: #090e18;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+.chart-legend {
+  display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); }
+.swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+
+/* Custom Backtester Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 900px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+.field label {
+  display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px;
+}
+.field input, .field select { width: 100%; }
+
+/* Banners & Alerts */
+.banner {
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+.banner-info { border-color: rgba(59,130,246,0.35); background: rgba(59,130,246,0.08); }
+.banner-warn { border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.08); color: #fde68a; }
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 850px) { .audit-grid { grid-template-columns: 1fr; } }
+.audit-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.audit-item h3 { margin: 0 0 6px; font-size: 13.5px; }
+.audit-item p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.audit-metric { font-family: var(--mono); font-size: 12px; color: var(--text); background: var(--bg); padding: 6px 9px; border-radius: 6px; margin-top: 8px; border: 1px solid var(--border); }
+
+.toast {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  background: #172236;
+  border: 1px solid var(--border-hi);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  z-index: 9999;
+  display: none;
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">A12</div>
+        <div>
+          <h1>Alpha-12 Live Desk <span class="tag tag-champ" style="vertical-align:middle;margin-left:6px;">PUBLIC PAPER</span></h1>
+          <div class="sub" id="syncInfo"></div>
+        </div>
+      </div>
+      <div class="regime-strip" id="regimeStrip"></div>
+      <div class="actions-row">
+        <a class="btn btn-primary btn-sm" href="./index.html">Live Portfolio</a>
+        <a class="btn btn-sm" href="./backtest.html">Performance Lab</a>
+        <button class="btn btn-sm" id="btnCsv">Export CSV</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="card" id="pendingCard" style="display:none;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Upcoming Rebalance Orders (<span id="nextSessionLbl">—</span> Open)</h2>
+          <div class="card-sub">Latest scheduled portfolio updates (public delayed snapshot)</div>
+        </div>
+        <span class="mono" id="basketSummaryLbl" style="color:var(--muted);font-size:12px;"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Side</th><th>Symbol</th><th class="num">Shares</th><th class="num">Ref Px</th><th class="num">Est Value</th><th>Type</th></tr></thead>
+          <tbody id="pendingBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Active Holdings</h2>
+            <div class="card-sub">Live mark-to-market paper positions (Rs 10,00,000 initial capital)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Symbol</th><th class="num">Qty</th><th class="num">Entry</th><th class="num">LTP</th><th class="num">Wt%</th><th class="num">P&amp;L</th><th>Rank</th><th>Trend</th></tr>
+            </thead>
+            <tbody id="positionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Equity Curve</h2>
+            <div class="card-sub">Daily EOD snapshots since Dec 2026</div>
+          </div>
+          <span class="pill pill-info" id="nextRebalPill"></span>
+        </div>
+        <div class="chart-box" style="height:230px;" id="equityChart"></div>
+        <div style="margin-top:12px;">
+          <h3 style="margin:0 0 8px;font-size:13px;">Recent Fills</h3>
+          <div class="table-wrap" style="max-height:185px;overflow-y:auto;">
+            <table>
+              <thead><tr><th>Date</th><th>Side</th><th>Symbol</th><th class="num">Qty</th><th class="num">Fill</th><th class="num">Fees</th></tr></thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Market Momentum Leaders (Top 25)</h2>
+          <div class="card-sub">Public EOD performance snapshot across liquid Nifty 500 names</div>
+        </div>
+        <input type="text" id="scanSearch" class="input-dark" placeholder="Search symbol or sector…" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rank</th><th>Symbol</th><th>Company &amp; Industry</th><th class="num">Close</th><th class="num">6M</th><th class="num">3M</th></tr></thead>
+          <tbody id="leadersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div><h2 class="card-title">Closed Paper Trades</h2></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Stock</th><th>Buy Date</th><th class="num">Buy Px</th><th>Sell Date</th><th class="num">Sell Px</th><th class="num">Shares</th><th class="num">Net Ret%</th><th class="num">Profit Rs</th><th>Exit</th></tr></thead>
+          <tbody id="closedBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer style="text-align:center;color:var(--dim);font-size:11.5px;margin-top:18px;">
+      Public educational paper-trading dashboard only — not investment advice. Quantitative rules &amp; execution logic are private.
+    </footer>
+  </div>
+  <script>
+    const D = {"updated_at_ist":"2026-12-21 13:12 IST","next_rebalance_est":"2026-12-31","signal_date":"2026-12-21","next_session":"2026-12-22","regime_key":"BULL_200_50","regime_label":"RISK-ON","nifty500_close":23939.8,"account":{"initial_capital":1000000.0,"portfolio_value":1013329.12,"equity_value":995929.85,"gold_value":0.0,"cash":17399.274124999967,"cash_pct":1.7,"total_pnl_rs":13329.12,"total_pnl_pct":1.33,"slots_used":12,"slots_max":12},"positions":[{"symbol":"HEGAM","shares":249,"avg_entry_price":334.65,"current_price":349.8,"market_value":87100.2,"weight_pct":8.6,"unrealized_pnl_rs":3564.03,"unrealized_pnl_pct":4.27,"rank_now":9,"trend_ok":true},{"symbol":"WELSPUNLIV","shares":291,"avg_entry_price":286.2,"current_price":277.35,"market_value":80708.85,"weight_pct":7.96,"unrealized_pnl_rs":-2783.56,"unrealized_pnl_pct":-3.33,"rank_now":11,"trend_ok":true},{"symbol":"CUPID","shares":186,"avg_entry_price":445.9,"current_price":435.65,"market_value":81030.9,"weight_pct":8.0,"unrealized_pnl_rs":-2113.84,"unrealized_pnl_pct":-2.54,"rank_now":1,"trend_ok":true},{"symbol":"KALYANKJIL","shares":118,"avg_entry_price":702.85,"current_price":685.6,"market_value":80900.8,"weight_pct":7.98,"unrealized_pnl_rs":-2242.84,"unrealized_pnl_pct":-2.7,"rank_now":7,"trend_ok":true},{"symbol":"SAILIFE","shares":40,"avg_entry_price":2068.8,"current_price":2156.0,"market_value":86240.0,"weight_pct":8.51,"unrealized_pnl_rs":3281.12,"unrealized_pnl_pct":3.96,"rank_now":8,"trend_ok":true},{"symbol":"AETHER","shares":43,"avg_entry_price":1922.2,"current_price":2092.8,"market_value":89990.4,"weight_pct":8.88,"unrealized_pnl_rs":7129.17,"unrealized_pnl_pct":8.6,"rank_now":6,"trend_ok":true},{"symbol":"PVRINOX","shares":48,"avg_entry_price":1721.9,"current_price":1684.3,"market_value":80846.4,"weight_pct":7.98,"unrealized_pnl_rs":-2011.43,"unrealized_pnl_pct":-2.43,"rank_now":10,"trend_ok":true},{"symbol":"LAURUSLABS","shares":31,"avg_entry_price":2662.0,"current_price":2690.0,"market_value":83390.0,"weight_pct":8.23,"unrealized_pnl_rs":661.7,"unrealized_pnl_pct":0.8,"rank_now":3,"trend_ok":true},{"symbol":"ATHERENERG","shares":40,"avg_entry_price":2050.1,"current_price":2190.9,"market_value":87636.0,"weight_pct":8.65,"unrealized_pnl_rs":5426.99,"unrealized_pnl_pct":6.6,"rank_now":2,"trend_ok":true},{"symbol":"JYOTICNC","shares":71,"avg_entry_price":1132.3,"current_price":1170.3,"market_value":83091.3,"weight_pct":8.2,"unrealized_pnl_rs":2497.02,"unrealized_pnl_pct":3.1,"rank_now":14,"trend_ok":true},{"symbol":"SANSERA","shares":15,"avg_entry_price":5271.7,"current_price":5280.6,"market_value":79209.0,"weight_pct":7.82,"unrealized_pnl_rs":-64.19,"unrealized_pnl_pct":-0.08,"rank_now":5,"trend_ok":true},{"symbol":"DIVISLAB","shares":6,"avg_entry_price":12602.0,"current_price":12631.0,"market_value":75786.0,"weight_pct":7.48,"unrealized_pnl_rs":-15.03,"unrealized_pnl_pct":-0.02,"rank_now":4,"trend_ok":true}],"pending_orders":[],"order_history":[{"date":"2026-12-17","side":"BUY","symbol":"JYOTICNC","shares":71,"exec_price":1132.3,"fees":200.98},{"date":"2026-12-17","side":"BUY","symbol":"AETHER","shares":43,"exec_price":1922.2,"fees":206.64},{"date":"2026-12-17","side":"BUY","symbol":"HEGAM","shares":249,"exec_price":334.65,"fees":208.32},{"date":"2026-12-17","side":"BUY","symbol":"SAILIFE","shares":40,"exec_price":2068.8,"fees":206.88},{"date":"2026-12-17","side":"BUY","symbol":"SANSERA","shares":15,"exec_price":5271.7,"fees":197.69},{"date":"2026-12-17","side":"BUY","symbol":"PVRINOX","shares":48,"exec_price":1721.9,"fees":206.63},{"date":"2026-12-17","side":"BUY","symbol":"KALYANKJIL","shares":118,"exec_price":702.85,"fees":207.34},{"date":"2026-12-17","side":"BUY","symbol":"LAURUSLABS","shares":31,"exec_price":2662.0,"fees":206.31},{"date":"2026-12-17","side":"BUY","symbol":"DIVISLAB","shares":6,"exec_price":12602.0,"fees":189.03},{"date":"2026-12-17","side":"BUY","symbol":"ATHERENERG","shares":40,"exec_price":2050.1,"fees":205.01},{"date":"2026-12-17","side":"BUY","symbol":"WELSPUNLIV","shares":291,"exec_price":286.2,"fees":208.21},{"date":"2026-12-17","side":"BUY","symbol":"CUPID","shares":186,"exec_price":445.9,"fees":207.34}],"closed_trades":[],"snapshots":[],"leaders":[{"rank":1,"symbol":"CUPID","name":"Cupid Ltd.","industry":"Fast Moving Consumer Goods","close":435.65,"ret6_pct":157.5,"ret3_pct":56.1},{"rank":2,"symbol":"ATHERENERG","name":"Ather Energy Ltd.","industry":"Automobile and Auto Components","close":2190.9,"ret6_pct":126.1,"ret3_pct":41.3},{"rank":3,"symbol":"LAURUSLABS","name":"Laurus Labs Ltd.","industry":"Healthcare","close":2690.0,"ret6_pct":96.6,"ret3_pct":38.1},{"rank":4,"symbol":"DIVISLAB","name":"Divi's Laboratories Ltd.","industry":"Healthcare","close":12631.0,"ret6_pct":87.4,"ret3_pct":35.5},{"rank":5,"symbol":"SANSERA","name":"Sansera Engineering Ltd.","industry":"Automobile and Auto Components","close":5280.6,"ret6_pct":83.1,"ret3_pct":31.4},{"rank":6,"symbol":"AETHER","name":"Aether Industries Ltd.","industry":"Chemicals","close":2092.8,"ret6_pct":81.3,"ret3_pct":28.9},{"rank":7,"symbol":"KALYANKJIL","name":"Kalyan Jewellers India Ltd.","industry":"Consumer Durables","close":685.6,"ret6_pct":79.8,"ret3_pct":17.9},{"rank":8,"symbol":"SAILIFE","name":"Sai Life Sciences Ltd.","industry":"Healthcare","close":2156.0,"ret6_pct":78.7,"ret3_pct":39.5},{"rank":9,"symbol":"HEGAM","name":"HEG Advanced Materials Ltd.","industry":"Capital Goods","close":349.8,"ret6_pct":82.9,"ret3_pct":54.9},{"rank":10,"symbol":"PVRINOX","name":"PVR INOX Ltd.","industry":"Media Entertainment & Publication","close":1684.3,"ret6_pct":76.1,"ret3_pct":32.3},{"rank":11,"symbol":"WELSPUNLIV","name":"Welspun Living Ltd.","industry":"Textiles","close":277.35,"ret6_pct":70.3,"ret3_pct":30.7},{"rank":12,"symbol":"WELCORP","name":"Welspun Corp Ltd.","industry":"Capital Goods","close":2371.0,"ret6_pct":70.2,"ret3_pct":-3.6},{"rank":13,"symbol":"PPLPHARMA","name":"Piramal Pharma Ltd.","industry":"Healthcare","close":269.91,"ret6_pct":68.5,"ret3_pct":31.8},{"rank":14,"symbol":"JYOTICNC","name":"Jyoti CNC Automation Ltd.","industry":"Capital Goods","close":1170.3,"ret6_pct":67.0,"ret3_pct":19.3},{"rank":15,"symbol":"CYIENT","name":"Cyient Ltd.","industry":"Information Technology","close":1464.2,"ret6_pct":69.4,"ret3_pct":39.0},{"rank":16,"symbol":"SONACOMS","name":"Sona BLW Precision Forgings Ltd.","industry":"Automobile and Auto Components","close":989.35,"ret6_pct":64.0,"ret3_pct":27.2},{"rank":17,"symbol":"RUBICON","name":"Rubicon Research Ltd.","industry":"Healthcare","close":2101.7,"ret6_pct":60.9,"ret3_pct":18.2},{"rank":18,"symbol":"NAVINFLUOR","name":"Navin Fluorine International Ltd.","industry":"Chemicals","close":11847.0,"ret6_pct":62.4,"ret3_pct":44.3},{"rank":19,"symbol":"ETERNAL","name":"Eternal Ltd.","industry":"Consumer Services","close":402.7,"ret6_pct":55.8,"ret3_pct":24.9},{"rank":20,"symbol":"URBANCO","name":"Urban Company Ltd.","industry":"Consumer Services","close":203.43,"ret6_pct":54.9,"ret3_pct":24.9},{"rank":21,"symbol":"RKFORGE","name":"Ramkrishna Forgings Ltd.","industry":"Automobile and Auto Components","close":920.9,"ret6_pct":56.7,"ret3_pct":30.9},{"rank":22,"symbol":"MEESHO","name":"Meesho Ltd.","industry":"Consumer Services","close":264.05,"ret6_pct":54.7,"ret3_pct":27.4},{"rank":23,"symbol":"GLENMARK","name":"Glenmark Pharmaceuticals Ltd.","industry":"Healthcare","close":3305.1,"ret6_pct":53.6,"ret3_pct":36.8},{"rank":24,"symbol":"INOXINDIA","name":"INOX India Ltd.","industry":"Capital Goods","close":2779.0,"ret6_pct":53.3,"ret3_pct":37.9},{"rank":25,"symbol":"COFORGE","name":"Coforge Ltd.","industry":"Information Technology","close":2280.6,"ret6_pct":54.1,"ret3_pct":27.2}]};
+    const fmtInr = (n) => n == null || isNaN(n) ? "—" : (n < 0 ? "-" : "") + "Rs " + Math.abs(n).toLocaleString("en-IN", {maximumFractionDigits: 0});
+    const fmtPct = (n, d = 2) => n == null || isNaN(n) ? "—" : (n > 0 ? "+" : "") + n.toFixed(d) + "%";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+    document.getElementById("syncInfo").textContent = `Updated ${D.updated_at_ist} • Market Close: ${D.signal_date}`;
+    document.getElementById("nextRebalPill").textContent = `Next Review: ${D.next_rebalance_est || "Month-End"}`;
+    const regCls = D.regime_key === "BULL_200_50" ? "pill-bull" : D.regime_key === "CAUTION_200" ? "pill-warn" : "pill-bear";
+    document.getElementById("regimeStrip").innerHTML = `
+      <span class="pill ${regCls}">Regime: ${esc(D.regime_label)}</span>
+      <span class="pill">Nifty 500: ${D.nifty500_close ? D.nifty500_close.toLocaleString("en-IN") : "—"}</span>
+    `;
+
+    const a = D.account;
+    const pCls = a.total_pnl_rs > 0 ? "pos" : a.total_pnl_rs < 0 ? "neg" : "";
+    document.getElementById("kpiGrid").innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Portfolio Value</div><div class="kpi-val">${fmtInr(a.portfolio_value)}</div><div class="kpi-sub">Start: ${fmtInr(a.initial_capital)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Net P&amp;L</div><div class="kpi-val ${pCls}">${fmtInr(a.total_pnl_rs)}</div><div class="kpi-sub ${pCls}">${fmtPct(a.total_pnl_pct)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Cash Reserve</div><div class="kpi-val">${fmtInr(a.cash)}</div><div class="kpi-sub">${a.cash_pct.toFixed(1)}% of PV</div></div>
+      <div class="kpi-card"><div class="kpi-label">Invested MTM</div><div class="kpi-val">${fmtInr(a.equity_value + a.gold_value)}</div><div class="kpi-sub">Eq: ${fmtInr(a.equity_value)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Slots</div><div class="kpi-val">${a.slots_used} / ${a.slots_max}</div><div class="kpi-sub">Pending: ${D.pending_orders.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Safe Haven</div><div class="kpi-val">${fmtInr(a.gold_value)}</div><div class="kpi-sub">Defensive ETF</div></div>
+    `;
+
+    if (D.pending_orders.length) {
+      document.getElementById("pendingCard").style.display = "block";
+      document.getElementById("nextSessionLbl").textContent = D.next_session;
+      const bt = D.pending_orders.filter(o => o.side === "BUY").reduce((s, o) => s + o.est_value, 0);
+      const st = D.pending_orders.filter(o => o.side !== "BUY").reduce((s, o) => s + o.est_value, 0);
+      document.getElementById("basketSummaryLbl").textContent = `${D.pending_orders.length} orders | Buy: ${fmtInr(bt)} | Sell: ${fmtInr(st)}`;
+      document.getElementById("pendingBody").innerHTML = D.pending_orders.map(o => `
+        <tr><td><span class="tag ${o.side === "BUY" ? "tag-buy" : "tag-sell"}">${esc(o.side)}</span></td>
+        <td><strong>${esc(o.symbol)}</strong></td><td class="num">${o.shares}</td>
+        <td class="num">${o.ref_price.toFixed(2)}</td><td class="num">${fmtInr(o.est_value)}</td>
+        <td style="color:var(--muted)">${esc(o.tag)}</td></tr>`).join("");
+    }
+
+    document.getElementById("positionsBody").innerHTML = D.positions.length ? D.positions.map(p => `
+      <tr>
+        <td><strong>${esc(p.symbol)}</strong></td>
+        <td class="num">${p.shares}</td>
+        <td class="num">${p.avg_entry_price.toFixed(2)}</td>
+        <td class="num">${p.current_price.toFixed(2)}</td>
+        <td class="num">${p.weight_pct.toFixed(1)}%</td>
+        <td class="num ${p.unrealized_pnl_rs >= 0 ? "pos" : "neg"}">${fmtInr(p.unrealized_pnl_rs)} (${fmtPct(p.unrealized_pnl_pct, 1)})</td>
+        <td class="mono">${p.rank_now ? "#" + p.rank_now : "—"}</td>
+        <td>${p.trend_ok === false ? '<span class="tag tag-sell">WEAK</span>' : '<span class="tag tag-buy">UP</span>'}</td>
+      </tr>`).join("") : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px;">No active holdings.</td></tr>';
+
+    document.getElementById("ordersBody").innerHTML = D.order_history.length ? D.order_history.map(o => `
+      <tr><td class="mono">${esc(o.date)}</td><td><span class="tag ${o.side === "BUY" ? "tag-buy" : "tag-sell"}">${esc(o.side)}</span></td>
+      <td><strong>${esc(o.symbol)}</strong></td><td class="num">${o.shares}</td><td class="num">${o.exec_price ? o.exec_price.toFixed(2) : "—"}</td><td class="num">${o.fees ? fmtInr(o.fees) : "—"}</td></tr>`).join("")
+      : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:12px;">No fills yet.</td></tr>';
+
+    document.getElementById("closedBody").innerHTML = D.closed_trades.length ? D.closed_trades.map(t => `
+      <tr><td class="mono">${t.trade_no}</td><td><strong>${esc(t.stock)}</strong></td><td class="mono">${esc(t.buy_date)}</td>
+      <td class="num">${t.buy_price.toFixed(2)}</td><td class="mono">${esc(t.sell_date)}</td><td class="num">${t.sell_price.toFixed(2)}</td>
+      <td class="num">${t.shares}</td><td class="num ${t.profit_rs >= 0 ? "pos" : "neg"}">${fmtPct(t.return_after_costs_pct)}</td>
+      <td class="num ${t.profit_rs >= 0 ? "pos" : "neg"}">${fmtInr(t.profit_rs)}</td><td style="color:var(--muted)">${esc(t.exit_reason)}</td></tr>`).join("")
+      : '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:16px;">No closed trades yet.</td></tr>';
+
+    function drawLeaders() {
+      const q = (document.getElementById("scanSearch").value || "").toLowerCase();
+      const rows = D.leaders.filter(r => !q || r.symbol.toLowerCase().includes(q) || (r.industry || "").toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q));
+      document.getElementById("leadersBody").innerHTML = rows.map(r => `
+        <tr><td class="mono"><strong>#${r.rank}</strong></td><td><strong>${esc(r.symbol)}</strong></td>
+        <td><div>${esc(r.name)}</div><div style="font-size:11px;color:var(--muted)">${esc(r.industry)}</div></td>
+        <td class="num">${r.close.toFixed(2)}</td><td class="num ${r.ret6_pct >= 0 ? "pos" : "neg"}">${fmtPct(r.ret6_pct, 1)}</td>
+        <td class="num ${r.ret3_pct >= 0 ? "pos" : "neg"}">${fmtPct(r.ret3_pct, 1)}</td></tr>`).join("");
+    }
+    document.getElementById("scanSearch").addEventListener("input", drawLeaders);
+    drawLeaders();
+
+    // Equity chart
+    const box = document.getElementById("equityChart");
+    const snaps = D.snapshots || [];
+    if (snaps.length) {
+      const w = Math.max((box.clientWidth || 0) - 20, 400), h = 208;
+      const pL = 60, pR = 14, pT = 14, pB = 26;
+      const vs = snaps.map(s => s.pv), minV = Math.min(...vs) * 0.985, maxV = Math.max(...vs) * 1.015, sp = Math.max(maxV - minV, 10000);
+      const pts = snaps.map((s, i) => ({ x: pL + (snaps.length === 1 ? (w - pL - pR)/2 : i/(snaps.length-1)*(w - pL - pR)), y: pT + (1 - (s.pv - minV)/sp)*(h - pT - pB), ...s }));
+      const d = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const yt = [0, 0.5, 1].map(f => { const v = minV + f*sp, y = pT + (1-f)*(h-pT-pB); return `<line x1="${pL}" y1="${y}" x2="${w-pR}" y2="${y}" stroke="#1d283d" stroke-dasharray="3,3"/><text x="${pL-6}" y="${y+4}" text-anchor="end" fill="#8b9bb8" font-size="10" font-family="monospace">${(v/1e5).toFixed(2)}L</text>`; }).join("");
+      const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#10b981"><title>${p.dt}: ${fmtInr(p.pv)}</title></circle>`).join("");
+      box.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 ${w} ${h}">${yt}${pts.length>1?`<path d="${d}" fill="none" stroke="#10b981" stroke-width="2.4"/>`:""}${dots}<text x="${pL}" y="${h-6}" fill="#8b9bb8" font-size="10" font-family="monospace">${pts[0].dt}</text><text x="${w-pR}" y="${h-6}" text-anchor="end" fill="#8b9bb8" font-size="10" font-family="monospace">${pts[pts.length-1].dt}</text></svg>`;
+    }
+
+    // Client-side CSV export
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      const cols = ["trade_no","stock","buy_date","buy_price","sell_date","sell_price","shares","return_after_costs_pct","profit_rs","exit_reason"];
+      const lines = [cols.join(",")].concat(D.closed_trades.map(t => cols.map(k => JSON.stringify(t[k] ?? "")).join(",")));
+      const blob = new Blob([lines.join("\n")], {type: "text/csv"});
+      const aEl = document.createElement("a");
+      aEl.href = URL.createObjectURL(blob);
+      aEl.download = "alpha12_trades.csv";
+      aEl.click();
+    });
+  </script>
+</body>
+</html>
